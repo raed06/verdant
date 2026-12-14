@@ -1,0 +1,12 @@
+[package]
+name = "verdant-i18n"
+description = "Fluent bundles and locale negotiation for Verdant."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+fluent-bundle.workspace = true
+thiserror.workspace = true
+unic-langid.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "verdant-guardian"
+description = "Verdant's pure guardian rules and suggestion engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+verdant-app.workspace = true
+verdant-domain.workspace = true

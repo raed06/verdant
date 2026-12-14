@@ -1,0 +1,53 @@
+# Rust build output (workspace and the garden spike)
+target/
+
+# Local SQLite stores, WAL/SHM journals and the store's advisory lock files.
+# Cargo.lock and flake.lock must stay versioned, so re-include them.
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.lock
+!Cargo.lock
+!flake.lock
+
+# Nix build result symlinks
+/result
+/result-*
+
+# Local export and coverage output
+/exports/
+/coverage/
+lcov.info
+
+# Logs and profiling artifacts
+*.log
+*.profraw
+*.profdata
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+*.orig
+*.rej
+
+# Local environment overrides
+.env
+.env.*
+!.env.example
+
+# Local design
+docs/
+IDEA.md
+DESIGN.md
+
+# Local spike
+spikes/
+SPIKE_UI.md

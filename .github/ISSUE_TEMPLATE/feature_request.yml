@@ -1,0 +1,65 @@
+name: Feature request
+description: Suggest a new idea or an improvement to Verdant.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Verdant is deliberately small and calm by default, so
+        please describe the problem first, not only the proposed UI.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the friction or limitation. Concrete examples help.
+      placeholder: "When I plan a day, I cannot..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, workarounds or reasons they are worse.
+
+  - type: textarea
+    id: alignment
+    attributes:
+      label: Alignment with Verdant
+      description: How does this fit calm-by-default, local-first, no gamification and the existing three-lane model?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and effort
+      description: Is this a small UI change, a new event, a storage migration or a larger architecture change?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, examples from other tools or links that help explain the idea. Remove personal data.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the roadmap and the explicit non-goals.
+          required: true
+        - label: I searched existing issues for a similar request.
+          required: true
+        - label: This request does not require a network service for the core flow.
+          required: true

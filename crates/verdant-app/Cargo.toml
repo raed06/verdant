@@ -1,0 +1,14 @@
+[package]
+name = "verdant-app"
+description = "Verdant's use cases, ports, projections and read models."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+time.workspace = true
+uuid.workspace = true
+verdant-domain.workspace = true

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Verdant
+GenericName=Time-block planner
+Comment=A calm, local-first time-block planner
+Exec=verdant
+Icon=verdant
+Terminal=false
+Categories=Office;ProjectManagement;
+Keywords=planner;time;focus;garden;
+StartupNotify=false
+StartupWMClass=verdant

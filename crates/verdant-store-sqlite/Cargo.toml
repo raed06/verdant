@@ -1,0 +1,18 @@
+[package]
+name = "verdant-store-sqlite"
+description = "Verdant's SQLite event store and persisted projections."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+fs2.workspace = true
+rusqlite.workspace = true
+rusqlite_migration.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+uuid.workspace = true
+verdant-app.workspace = true
+verdant-domain.workspace = true

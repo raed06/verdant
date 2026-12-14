@@ -1,0 +1,21 @@
+[package]
+name = "verdant-cli"
+description = "Verdant's headless commands: status, rebuild, Markdown export, palette run and shutdown."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[[bin]]
+name = "verdant-cli"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+verdant-app.workspace = true
+verdant-config.workspace = true
+verdant-domain.workspace = true
+verdant-i18n.workspace = true
+verdant-store-sqlite.workspace = true

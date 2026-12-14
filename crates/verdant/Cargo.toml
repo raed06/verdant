@@ -1,0 +1,43 @@
+[package]
+name = "verdant"
+description = "Verdant: a calm time-block planner."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+fs2.workspace = true
+iced.workspace = true
+time.workspace = true
+tiny-skia.workspace = true
+verdant-app.workspace = true
+verdant-config.workspace = true
+verdant-domain.workspace = true
+verdant-guardian.workspace = true
+verdant-i18n.workspace = true
+verdant-store-sqlite.workspace = true
+verdant-ui.workspace = true
+
+[package.metadata.deb]
+maintainer = "Verdant contributors <verdant@localhost>"
+copyright = "2026, Verdant contributors"
+license-file = ["../../LICENSE-MIT"]
+extended-description = """\
+A calm, local-first time-block planner. Plan three lanes of work on one timeline, record what actually happened, and close the day deliberately. The weekly garden and the local guardian grow from the same event log; nothing leaves the machine."""
+section = "utils"
+priority = "optional"
+# iced and winit load the X11, Wayland and keyboard libraries at runtime, so
+# dpkg-shlibdeps cannot see them. List them explicitly and keep the GPU stack a
+# recommendation: the renderer falls back to tiny-skia when no adapter is available.
+depends = "libc6 (>= 2.43), libgcc-s1 (>= 4.2), libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxrandr2, libxi6"
+recommends = "libgl1, libegl1, libgles2, libvulkan1"
+assets = [
+    ["target/release/verdant", "usr/bin/verdant", "755"],
+    ["target/release/verdant-cli", "usr/bin/verdant-cli", "755"],
+    ["assets/verdant.desktop", "usr/share/applications/verdant.desktop", "644"],
+    ["assets/verdant.svg", "usr/share/icons/hicolor/scalable/apps/verdant.svg", "644"],
+    ["../../README.md", "usr/share/doc/verdant/README.md", "644"],
+    ["../../LICENSE-MIT", "usr/share/doc/verdant/LICENSE-MIT", "644"],
+    ["../../LICENSE-APACHE", "usr/share/doc/verdant/LICENSE-APACHE", "644"],
+]
