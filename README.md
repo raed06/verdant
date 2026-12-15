@@ -17,7 +17,9 @@ SQLite file on your machine.
 ![Iced](https://img.shields.io/badge/iced-0.14-2ea44f)
 
 <div align="center">
-  <iframe width="560" height="315" src="https://youtube.com/shorts/Oxiu_pui9sg?feature=share" frameborder="0" allowfullscreen></iframe>
+  <a href="https://youtube.com/shorts/Oxiu_pui9sg?feature=share">
+    <img src="https://img.youtube.com/vi/Oxiu_pui9sg/maxresdefault.jpg" alt="Verdant demo" width="560" />
+  </a>
 </div>
 
 
