@@ -8,12 +8,7 @@ on:
 
 jobs:
   nix-and-cargo:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest]
-        nix-system: [x86_64-linux]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -29,8 +24,14 @@ jobs:
       - name: nix flake check
         run: nix flake check
 
+      - name: garbage collect after flake check
+        run: nix-collect-garbage -d
+
       - name: nix build
         run: nix build .#verdant
+
+      - name: garbage collect after nix build
+        run: nix-collect-garbage -d
 
       - name: cargo test --workspace
         run: nix develop -c cargo test --workspace
