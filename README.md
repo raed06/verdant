@@ -16,11 +16,7 @@ SQLite file on your machine.
 ![Rust](https://img.shields.io/badge/rust-edition%202021-6366f1)
 ![Iced](https://img.shields.io/badge/iced-0.14-2ea44f)
 
-<div align="center">
-  <a href="https://youtube.com/shorts/Oxiu_pui9sg?feature=share">
-    <img src="https://img.youtube.com/vi/Oxiu_pui9sg/maxresdefault.jpg" alt="Verdant demo" width="560" />
-  </a>
-</div>
+[![A video showing about Verdant](https://img.youtube.com/vi/Oxiu_pui9sg/maxresdefault.jpg)](https://youtube.com/shorts/Oxiu_pui9sg?feature=share)
 
 
 ## Table of contents
