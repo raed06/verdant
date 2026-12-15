@@ -10,6 +10,17 @@ jobs:
   nix-and-cargo:
     runs-on: ubuntu-latest
     steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          docker-images: true
+          swap-storage: true
+          large-packages: false
+
       - uses: actions/checkout@v4
 
       - name: Install Nix
@@ -21,26 +32,22 @@ jobs:
             substituters = https://cache.nixos.org https://nix-community.cachix.org
             trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16Z9QFGspF4ShCIg= nix-community.cachix.org-1:mB9FSh9qf2dCimDSsZn8ZwoY1jV8S0azBqZB9P9Jy+g=
 
+      - run: df -h /
+
+      # Build verdant (checks.default == packages.default)
       - name: nix flake check
         run: nix flake check
 
-      - name: garbage collect after flake check
-        run: nix-collect-garbage -d
-
-      - name: nix build
-        run: nix build .#verdant
-
-      - name: garbage collect after nix build
-        run: nix-collect-garbage -d
-
-      - name: cargo test --workspace
+      - name: cargo test
         run: nix develop -c cargo test --workspace
 
-      - name: cargo clippy --workspace --all-targets -- -D warnings
+      - name: cargo clippy
         run: nix develop -c cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: cargo fmt --all -- --check
+      - name: cargo fmt
         run: nix develop -c cargo fmt --all -- --check
 
-      - name: cargo deb -p verdant
+      - name: cargo deb
         run: nix develop -c cargo deb -p verdant
+
+      - run: df -h /

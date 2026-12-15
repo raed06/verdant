@@ -17,7 +17,7 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          verdant = pkgs.callPackage ./nix/package.nix { pkgs = pkgs; };
+          verdant = pkgs.callPackage ./nix/package.nix { };
         in
         {
           default = verdant;

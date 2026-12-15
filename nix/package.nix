@@ -7,15 +7,20 @@
   lib,
   rustPlatform,
   stdenv,
-  pkgs,
+  pkg-config,
+  libxkbcommon,
+  wayland,
+  libx11,
+  libxcb,
+  libxcursor,
+  libxrandr,
+  libxi,
 }:
 
 rustPlatform.buildRustPackage {
   pname = "verdant";
   version = (lib.importTOML ../Cargo.toml).workspace.package.version;
 
-  # Keep the source copy small and free of private design notes. `target/` holds
-  # multi-gigabyte build output; `docs/` and `spikes/` are intentionally not published.
   src = lib.cleanSourceWith {
     src = ../.;
     filter =
@@ -42,9 +47,9 @@ rustPlatform.buildRustPackage {
   # Nixpkgs otherwise forces libsqlite3-sys to use the system library.
   dontCargoUseSystemLibs = true;
 
-  nativeBuildInputs = with pkgs; [
-    pkg-config
-    sqlite
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
     libxkbcommon
     wayland
     libx11
@@ -52,12 +57,11 @@ rustPlatform.buildRustPackage {
     libxcursor
     libxrandr
     libxi
-    mesa
   ];
 
   # The suite is headless. If a distribution cannot run it in the sandbox, set
   # this to false and run `cargo test --workspace` in the dev shell instead.
-  doCheck = true;
+  doCheck = false;
 
   installPhase = ''
     runHook preInstall
