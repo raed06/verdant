@@ -31,10 +31,11 @@ one config file, with no network access.
 
 ### Release readiness
 
-- [ ] Generate and commit `flake.lock`.
+- [x] Generate `flake.lock`.
 - [ ] Run `nix flake check` on `x86_64-linux` and `aarch64-linux`.
-- [ ] Add CI for formatting, Clippy, the workspace test suite, the Debian package and the
-      Nix flake.
+      Verified on `x86_64-linux`; `aarch64-linux` not yet tested (no runner/emulation).
+- [x] Add CI for formatting, Clippy, the workspace test suite, the Debian package and the
+      Nix flake — `.github/workflows/ci.yml` (x86_64-linux).
 - [ ] Replace release placeholders with the final maintainer identity and repository
       metadata.
 - [ ] Build the `.deb` on the oldest supported distribution so its libc floor is honest.

@@ -65,7 +65,7 @@ Nix users can enter the development shell instead:
 nix develop
 ```
 
-It provides `cargo`, `cargo-deb`, `clippy`, `rustfmt`, `rustc`, `dpkg` and `sqlite`.
+It provides `cargo`, `cargo-audit`, `cargo-deb`, `clippy`, `dpkg`, `nixpkgs-fmt`, `rustfmt`, `rustc` and `sqlite`.
 
 ## Checks
 

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  nix-and-cargo:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        nix-system: [x86_64-linux]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: determinate-systems/nix-installer-action@main
+
+      - name: nix flake check
+        run: nix flake check
+
+      - name: nix build
+        run: nix build .#verdant
+
+      - name: cargo test --workspace
+        run: nix develop -c cargo test --workspace
+
+      - name: cargo clippy --workspace --all-targets -- -D warnings
+        run: nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo fmt --all -- --check
+        run: nix develop -c cargo fmt --all -- --check
+
+      - name: cargo deb -p verdant
+        run: nix develop -c cargo deb -p verdant

@@ -6,6 +6,8 @@
 {
   lib,
   rustPlatform,
+  stdenv,
+  pkgs,
 }:
 
 rustPlatform.buildRustPackage {
@@ -36,6 +38,23 @@ rustPlatform.buildRustPackage {
   cargoLock.lockFile = ../Cargo.lock;
   cargoBuildFlags = [ "--workspace" ];
 
+  # Keep SQLite bundled, as selected by rusqlite's `bundled` feature.
+  # Nixpkgs otherwise forces libsqlite3-sys to use the system library.
+  dontCargoUseSystemLibs = true;
+
+  nativeBuildInputs = with pkgs; [
+    pkg-config
+    sqlite
+    libxkbcommon
+    wayland
+    libx11
+    libxcb
+    libxcursor
+    libxrandr
+    libxi
+    mesa
+  ];
+
   # The suite is headless. If a distribution cannot run it in the sandbox, set
   # this to false and run `cargo test --workspace` in the dev shell instead.
   doCheck = true;
@@ -43,8 +62,8 @@ rustPlatform.buildRustPackage {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 target/release/verdant $out/bin/verdant
-    install -Dm755 target/release/verdant-cli $out/bin/verdant-cli
+    install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/verdant $out/bin/verdant
+    install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/verdant-cli $out/bin/verdant-cli
 
     install -Dm644 crates/verdant/assets/verdant.desktop \
       $out/share/applications/verdant.desktop

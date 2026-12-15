@@ -59,8 +59,9 @@ Target release: **0.1.0 beta**.
 - Pre-release packaging is built locally on Ubuntu 26.04, so the current `.deb` requests
   `libc6 (>= 2.43)`. Build release artifacts on the oldest supported distribution.
 - The Debian package is not signed yet.
-- `flake.lock` must be generated and committed, and the flake checked on both supported
-  architectures, before tagging a release.
+- `flake.lock` is generated and pinned to nixpkgs rev `a349d4b`, but not yet committed; the
+  flake is verified on `x86_64-linux` (`aarch64-linux` not yet tested). Commit `flake.lock`
+  before tagging a release.
 
 ## How to read this changelog
 

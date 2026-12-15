@@ -17,13 +17,17 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          verdant = pkgs.callPackage ./nix/package.nix { };
+          verdant = pkgs.callPackage ./nix/package.nix { pkgs = pkgs; };
         in
         {
           default = verdant;
           inherit verdant;
         }
       );
+
+      checks = forAllSystems (system: {
+        default = self.packages.${system}.default;
+      });
 
       apps = forAllSystems (system: {
         default = {
@@ -41,9 +45,11 @@
           default = pkgs.mkShell {
             packages = with pkgs; [
               cargo
+              cargo-audit
               cargo-deb
               clippy
               dpkg
+              nixpkgs-fmt
               rustc
               rustfmt
               sqlite

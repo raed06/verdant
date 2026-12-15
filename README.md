@@ -13,6 +13,29 @@ SQLite file on your machine.
 ![Status](https://img.shields.io/badge/status-0.1.0%20beta-f59e0b)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux-2ea44f)
+![Rust](https://img.shields.io/badge/rust-edition%202021-6366f1)
+![Iced](https://img.shields.io/badge/iced-0.14-2ea44f)
+
+<div align="center">
+  <iframe width="560" height="315" src="https://youtube.com/shorts/Oxiu_pui9sg?feature=share" frameborder="0" allowfullscreen></iframe>
+</div>
+
+
+## Table of contents
+
+- [Why Verdant](#why-verdant)
+- [Status](#status)
+- [A week with Verdant](#a-week-with-verdant)
+- [Features](#features)
+- [Install](#install)
+- [First run](#first-run)
+- [Using the app](#using-the-app)
+- [Data and privacy](#data-and-privacy)
+- [Build, test and package](#build-test-and-package)
+- [Architecture overview](#architecture-overview)
+- [Project layout](#project-layout)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Why Verdant
 
@@ -31,13 +54,19 @@ SQLite file on your machine.
 - **English and Spanish from day one.** Interface copy comes from Fluent bundles; the
   guardian's name is configuration, not product copy.
 
+<p align="center">
+  <img src="images/01-day-wide.png" alt="Day Wide" width="45%" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="images/04-week-guardian.png" alt="Guardian" width="45%" />
+</p>
+
+
 ## Status
 
 Verdant is at **0.1.0 beta**. The desktop app, headless CLI, SQLite event store,
 English/Spanish interface, Debian package and Nix flake are implemented. Expect rough
 edges, breaking changes and possible data migrations before 1.0; back up your database
-before upgrading. Release work still includes generating and verifying `flake.lock`,
-adding CI and signing the package. See [`ROADMAP.md`](ROADMAP.md) for the current checklist
+before upgrading. See [`ROADMAP.md`](ROADMAP.md) for the current checklist
 and [`CHANGELOG.md`](CHANGELOG.md) for the feature history.
 
 ## A week with Verdant
@@ -336,6 +365,23 @@ The boundaries are deliberate:
 Widgets never use raw colours; a hex literal outside the theme palette is a review
 rejection. The garden scene is a pure function of its input: time affects sway, never
 geometry.
+
+## Architecture overview
+
+Verdant is layered so the core never touches UI or SQL:
+
+<p align="center">
+  <img src="images/architecture.png" alt="Architecture" width="500" />
+</p>
+
+
+Cross-cutting crates sit beside the stack: `verdant-config` (XDG paths, defaults),
+`verdant-guardian` (nine pure rules, one suggestion), `verdant-i18n` (Fluent bundles),
+and `verdant-ui` (iced design system, garden, week and day pages).
+
+Data flow is an append-only event log: commands validate against the domain, fold into
+events, persist to SQLite, and projections rebuild read models on demand. The GUI holds
+an exclusive lock; read-only commands (`status`, `export`) keep working while it is open.
 
 ## Contributing
 
